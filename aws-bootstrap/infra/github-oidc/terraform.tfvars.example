@@ -1,0 +1,40 @@
+aws_region         = "eu-west-1"
+github_repository  = "Miguel-Henriques/blog"
+github_environment = "dev"
+role_name          = "github-actions-deployer-dev"
+
+# Optional: bind trust to a branch instead of a GitHub environment.
+# github_environment = null
+# github_ref         = "refs/heads/main"
+
+# Optional: add the numeric GitHub org/user ID for defense in depth.
+# github_repository_owner_id = "12345678"
+
+# Set false when the account already has the GitHub OIDC provider.
+# create_oidc_provider = true
+
+# Pre-built policies for the kind of service deployed: static-site, web-api, events-api.
+pre_built_deploy_policies = ["static-site"]
+
+# Optional: Terraform state in an S3 backend.
+# terraform_state_bucket     = "123456789012-blog-tf-backend"
+# terraform_state_key_prefix = "dev/"
+
+# managed_policy_arns = [
+#   "arn:aws:iam::123456789012:policy/my-shared-deploy-baseline",
+# ]
+
+# custom_inline_policies = {
+#   config = jsonencode({
+#     Version = "2012-10-17"
+#     Statement = [{
+#       Effect   = "Allow"
+#       Action   = ["ssm:GetParameter"]
+#       Resource = ["arn:aws:ssm:eu-west-1:123456789012:parameter/blog-dev/*"]
+#     }]
+#   })
+# }
+
+tags = {
+	environment = "dev"
+}
