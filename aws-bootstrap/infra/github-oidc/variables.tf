@@ -11,12 +11,12 @@ variable "create_oidc_provider" {
 }
 
 variable "github_repository" {
-	description = "GitHub repository allowed to assume the role (owner/name)."
+	description = "GitHub repository allowed to assume the role: owner/name, or owner@owner_id/name@repo_id for a repository that uses immutable OIDC subjects."
 	type        = string
 
 	validation {
-		condition     = can(regex("^[^/]+/[^/]+$", var.github_repository))
-		error_message = "Use owner/name format, for example Miguel-Henriques/blog."
+		condition     = can(regex("^[^/@:]+(@[0-9]+)?/[^/@:]+(@[0-9]+)?$", var.github_repository))
+		error_message = "Use owner/name, for example Miguel-Henriques/blog, or owner@owner_id/name@repo_id, for example Miguel-Henriques@49489051/blog@1356089375."
 	}
 }
 

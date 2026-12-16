@@ -49,6 +49,22 @@ Set **one** of these patterns in `terraform.tfvars`:
 | `github_ref = "refs/heads/main"` | Only workflows on `main`                                                         |
 | Neither set                      | Any workflow in the repository                                                   |
 
+## Immutable subjects
+
+A repository that uses GitHub's immutable OIDC subjects sends the owner and repository IDs in the `sub` claim, for
+example `repo:Miguel-Henriques@49489051/blog@1356089375:ref:refs/heads/main`. Set `github_repository` in the same
+form:
+
+```hcl
+github_repository = "Miguel-Henriques@49489051/blog@1356089375"
+```
+
+The repository's subject format and prefix are listed by:
+
+```shell
+gh api repos/OWNER/NAME/actions/oidc/customization/sub
+```
+
 ## Existing OIDC provider
 
 AWS allows only one GitHub OIDC provider per account. If it already exists, set:
