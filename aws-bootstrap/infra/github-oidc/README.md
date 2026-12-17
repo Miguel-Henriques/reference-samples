@@ -1,5 +1,12 @@
 # AWS Bootstrap - GitHub Actions OIDC
 
+Lets GitHub Actions workflows deploy to AWS without long-lived access keys.
+
+Each workflow run exchanges a GitHub-issued OIDC token for short-lived credentials of an IAM role that trusts
+only your repository, and optionally only one branch or environment.
+
+## Contents
+
 Terraform stack that configures GitHub Actions federation into AWS:
 
 1. IAM OIDC identity provider for `token.actions.githubusercontent.com`

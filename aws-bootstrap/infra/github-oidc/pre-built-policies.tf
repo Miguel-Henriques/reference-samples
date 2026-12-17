@@ -159,7 +159,17 @@ data "aws_iam_policy_document" "cloud_control" {
 	statement {
 		sid       = "CloudControl"
 		effect    = "Allow"
-		actions   = ["cloudcontrol:*"]
+		# Cloud Control API actions use the cloudformation prefix and take no resource ARNs.
+		actions = [
+			"cloudformation:CancelResourceRequest",
+			"cloudformation:CreateResource",
+			"cloudformation:DeleteResource",
+			"cloudformation:GetResource",
+			"cloudformation:GetResourceRequestStatus",
+			"cloudformation:ListResourceRequests",
+			"cloudformation:ListResources",
+			"cloudformation:UpdateResource",
+		]
 		resources = ["*"]
 	}
 }
